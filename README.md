@@ -34,6 +34,7 @@ A USB HID injection device based on the CH552P microcontroller. It emulates a ke
 2. Open [Zadig](https://zadig.akeo.ie).
 3. Select the CH552 device.
 4. Choose the **libusb-win32** driver and click *Install*.
+
 ## Windows: driver note
 
 Windows installs the WinUSB driver (via Zadig) for a specific USB port, not for the board itself. This means:
@@ -42,13 +43,10 @@ Windows installs the WinUSB driver (via Zadig) for a specific USB port, not for 
 - Using a USB dock can change the port a device appears on, so the driver may need to be reinstalled.
 - Each board in bootloader mode shows the same ID (`4348:55E0`), so Zadig can't install the driver for all of them at once.
 
-
 ## Troubleshooting
 
-**Error related to `sdcc.sh`:** Replace the file in your installation with the version in this repository.
-
-**Device not detected:** Check that the driver is installed with Zadig and that the board is not in a bad USB port.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+**Compilation error `exit status 126` or `Access is denied` (Smart App Control / Antivirus):** Windows Smart App Control, Windows Defender, or third-party antivirus may block or quarantine compiler binaries (`sdcc.exe`) located inside the Arduino packages directory.
+- *Example symptom:* 
+  ```text
+  .../bin/sdcc: Invalid argument
+  exit status 126
