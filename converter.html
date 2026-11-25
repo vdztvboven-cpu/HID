@@ -50,7 +50,7 @@ button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
   </div>
   <div>
     <label for="keyDelay">Key Delay (ms):</label>
-    <input type="number" id="keyDelay" value="0" min="0" max="100">
+    <input type="number" id="keyDelay" value="2" min="0" max="100">
   </div>
   <div>
     <label for="bootDelay">Boot Delay (ms):</label>
@@ -220,8 +220,15 @@ function convert(src){
     }
   });
 
-  var keyDelay = parseInt(document.getElementById('keyDelay').value, 10) || 15;
-  var bootDelay = parseInt(document.getElementById('bootDelay').value, 10) || 3000;
+  var keyDelay = parseInt(document.getElementById('keyDelay').value, 10);
+  if (isNaN(keyDelay)) keyDelay = 2;
+  var bootDelay = parseInt(document.getElementById('bootDelay').value, 10);
+  if (isNaN(bootDelay)) bootDelay = 500;
+
+  var isEmpty = mods.length === 0;
+  var modsStr = isEmpty ? '0x00' : mods.join(', ');
+  var keysStr = isEmpty ? '0x00' : keys.join(', ');
+  var lenExpr = isEmpty ? '0' : 'sizeof(PAYLOAD_MODS)';
 
   var ino = [
 '// SDCC Safe Bytecode Payload for CH552 (ch55xduino)',
@@ -232,11 +239,11 @@ function convert(src){
 '#endif',
 '#include "src/userUsbHidKeyboard/USBHIDKeyboard.h"',
 '',
-'__code const uint8_t PAYLOAD_MODS[] = { ' + mods.join(', ') + ' };',
-'__code const uint16_t PAYLOAD_KEYS[] = { ' + keys.join(', ') + ' };',
+'__code const uint8_t PAYLOAD_MODS[] = { ' + modsStr + ' };',
+'__code const uint16_t PAYLOAD_KEYS[] = { ' + keysStr + ' };',
 '',
 'void runPayload() {',
-'  uint16_t len = sizeof(PAYLOAD_MODS);',
+'  uint16_t len = ' + lenExpr + ';',
 '  for (uint16_t i = 0; i < len; i++) {',
 '    uint8_t mod = PAYLOAD_MODS[i];',
 '    uint16_t key = PAYLOAD_KEYS[i];',
