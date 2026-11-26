@@ -1,4 +1,4 @@
-# HID Injection Cable (CH552P)
+# HID Injection (CH552P)
 
 A USB HID injection device based on the CH552P microcontroller. It emulates a keyboard and types payloads written in DuckyScript-style syntax.
 
